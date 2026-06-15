@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock</title>
+</head>
+<body>
+    <div class="Navbar">
+        <b class="heading">Clock</b>
+    </div>
+
+    <div class="container">
+        <div class="clock">
+            <p class="content">The Current Time : 
+                <span class="time">00:00:00</span>
+            <br/>
+                (in 24 hours Clock)
+            </p>
+        </div>
+    </div>
+    
+    <div class="footer"></div>
+
+    <script>
+        function viewtime() {
+            let myDate = new Date();
+            let timeDisplay = document.querySelector('.time');
+            let hours = String(myDate.getHours()).padStart(2, '0');
+            let minutes = String(myDate.getMinutes()).padStart(2, '0');
+            let seconds = String(myDate.getSeconds()).padStart(2, '0');
+            let date = String(myDate.getDate()).padStart(2, '0');
+            let month = String(myDate.getMonth()+1).padStart(2, '0');
+            let year = String(myDate.getFullYear());
+            timeDisplay.innerText = hours + ":" + minutes + ":" + seconds +  "  on " +  date + "/" + month + "/" + year  ;
+        }
+        viewtime();
+        setInterval(viewtime, 1000);
+    </script>
+</body>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #212121;
+        font-family: Arial, sans-serif;
+        overflow-x: hidden;
+    }
+
+    .Navbar {
+        background-color: #050303;
+        height: 50px;
+        width: 100%;
+        display: flex;         
+        justify-content: center; 
+        align-items: center;    
+    }
+
+    .heading {
+        color: white;
+        font-size: 28px;
+        letter-spacing: 1px;
+    }
+
+    .container {
+        height: calc(100vh - 130px); 
+        width: 100%;
+        
+        /* Flexbox layout to center the clock container */
+        display: flex;
+        justify-content: center; 
+        align-items: center;   
+        box-sizing: border-box;
+    }
+
+
+    .footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        background-color: #050303;
+        height: 80px;
+        width: 100%;
+    }
+    .clock {
+        height: 200px;
+        width: 600px; 
+        background-color: #4d4a4a;
+        border: 2px solid #ccc;
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+    }
+
+    .content {
+        font-size: 24px; 
+        margin: 0;
+    }
+
+    .time {
+        font-weight: bold;
+        color: #ffeb3b; 
+    }
+
+</style>
+
+</html>
